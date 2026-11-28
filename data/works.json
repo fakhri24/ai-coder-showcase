@@ -382,5 +382,17 @@
     "thumbnailFile": "thumbnail.svg",
     "hostingMode": "external",
     "externalUrl": "https://salmaimut.github.io/space-defender/"
+  },
+  {
+    "slug": "kucing-lari",
+    "title": "Kucing Lari — Kejar Makanan!",
+    "description": "Game arcade santai: bantu si kucing oranye mengejar ikan, ayam, dan susu, jaga meter kenyang, dan raih kombo skor tertinggi.",
+    "authorNames": [
+      "@nowhoop"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://nowhoop.github.io/coer/"
   }
 ]
