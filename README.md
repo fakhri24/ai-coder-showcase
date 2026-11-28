@@ -1,44 +1,32 @@
 # AI Coder Showcase
 
-Galeri karya (website/app/game) yang dibuat anggota ekskul **AI Coder**. Siapa saja bisa mencoba karya tanpa login; user yang login dengan Google bisa memberi ⭐ dan komentar.
+Galeri karya (website/app/game) anggota ekskul **AI Coder**, dibangun dengan **Modern Vanilla JavaScript (ES Modules, 0 Runtime Dependencies, 0 Bundler)**. Siapa saja bisa mencoba karya tanpa login; user yang login dengan Google bisa memberi ⭐, menandai **🛠️ Ini Karyaku** / **🔔 Ikuti Notif**, memberi komentar (`🐛 Bug`, `💡 Saran`, `⭐ Apresiasi`), membalas, dan menandai laporan bug selesai.
 
 ## Struktur Repo
 
-```
-apps/gallery/     Aplikasi utama (React + TypeScript + Vite)
-works/<slug>/     Karya-karya ekskul, tiap satu subfolder, ikut ke-build ke /works/<slug>/
-works/_template/  Starter template untuk karya baru (react-vite & plain-html)
-scripts/          Script orkestrasi build multi-paket
-.github/workflows Pipeline CI/CD ke GitHub Pages
+```text
+index.html        Kerangka aplikasi & template HTML5 + Zero-Cache meta
+data/works.json   Registri resmi seluruh karya siswa
+src/core/         100% logika murni bebas DOM (store, validate, works, comments)
+src/services/     Integrasi Firebase Modular ESM v11.4.0 + AbortSignal
+src/ui/           Render satu arah + Kontrak 5-Data (data-*)
+src/styles/       Design System Rosé Pine (Light/Dark) bertingkat @layer
+works/<slug>/     Folder karya atau thumbnail tiap siswa
+scripts/          Dev server zero-cache, build statis, & validator registri
+tests/            Tes arsitektur, unit, property-based (fast-check), & Playwright + Axe
 ```
 
-## Menjalankan Secara Lokal
+## Menjalankan & Verifikasi Secara Lokal
 
 ```bash
-npm install
-cp .env.example apps/gallery/.env.local   # isi dengan config Firebase project kamu
-npm run dev                                # jalankan gallery app di localhost
+pnpm install
+pnpm dev            # Jalankan server lokal Zero-Cache + live reload
+pnpm verify         # Jalankan 7 lapis verifikasi (validate, tsc, biome, arch, unit, e2e)
+pnpm build          # Bangun output statis ke dist/
 ```
 
-## Build Penuh (gallery + semua karya)
+## Menambah Karya Baru & Deploy
 
-```bash
-npm run build      # hasil di dist/
-npx serve dist      # cek hasil build secara lokal sebelum push
-```
-
-## Menambah Karya Baru
-
-Lihat [CONTRIBUTING.md](./CONTRIBUTING.md).
-
-## Setup Firebase (sekali saja, manual)
-
-1. Buat project di [Firebase Console](https://console.firebase.google.com/).
-2. Authentication → Sign-in method → aktifkan **Google**.
-3. Authentication → Settings → Authorized domains → tambahkan `localhost` dan `<username-atau-org>.github.io`.
-4. Firestore Database → buat database (mode production) → deploy isi `firestore.rules` (lihat `apps/gallery/firestore.rules`) lewat Firebase Console atau Firebase CLI (`firebase deploy --only firestore:rules`).
-5. Project Settings → General → tambah Web App → salin config ke `apps/gallery/.env.local` (untuk lokal) dan ke **GitHub repo → Settings → Secrets and variables → Actions** (untuk deploy otomatis), lihat `.env.example` untuk daftar variabel yang dibutuhkan.
-
-## Deploy
-
-Push ke branch `main` akan otomatis build & deploy ke GitHub Pages lewat GitHub Actions (`.github/workflows/deploy.yml`). Pastikan repo Settings → Pages → Source diset ke **"GitHub Actions"**.
+- Lihat panduan lengkap di [CONTRIBUTING.md](./CONTRIBUTING.md).
+- Aturan Firestore ada di [firestore.rules](./firestore.rules) (`firebase deploy --only firestore:rules --project ai-coder-showcase`).
+- Push ke branch `main` otomatis men-deploy folder `dist/` ke GitHub Pages via `.github/workflows/deploy.yml`.

@@ -1,0 +1,218 @@
+@layer reset, tokens, base, components, states, print;
+
+@layer tokens {
+  /* 1. Palet Bawaan: Rosé Pine (Light) + Token Fondasi Terkunci */
+  :root,
+  [data-theme="light"] {
+    --color-bg: #faf4ed;
+    --color-surface: #fffaf3;
+    --color-surface-subtle: #f2e9e1;
+    --color-surface-elevated: #fffaf3;
+    --color-topbar-bg: rgb(255 250 243 / 0.88);
+    --color-text: #3f3a5c;
+    --color-text-muted: #615b80;
+    --color-border: #dfdad9;
+    --color-input-border: #797593;
+
+    --color-primary: #286983;
+    --color-primary-hover: #1e5267;
+    --color-primary-fg: #ffffff;
+    --color-primary-text: #225a70;
+    --color-primary-soft-bg: #dfeef3;
+    --color-primary-soft-fg: #194557;
+    --color-primary-border: #8bb9ca;
+    --color-chip-border: var(--color-primary-border);
+    --color-focus: #225a70;
+
+    --color-danger: #b91c1c;
+    --color-danger-hover: #991b1b;
+    --color-danger-fg: #ffffff;
+    --color-danger-text: #991b1b;
+    --color-error-bg: #fee2e2;
+    --color-error-fg: #7f1d1d;
+
+    --color-success: #28663a;
+    --color-success-hover: #1e4f2c;
+    --color-success-fg: #ffffff;
+    --color-success-bg: #dcefe0;
+    --color-success-fg-soft: #174023;
+
+    --color-warn-bg: #fef3c7;
+    --color-warn-fg: #78350f;
+    --color-warn-border: #d97706;
+
+    --color-info-bg: #e0f2fe;
+    --color-info-fg: #0c4a6e;
+    --color-info-border: #0284c7;
+
+    --color-backdrop: rgb(25 23 36 / 0.48);
+
+    /* Permukaan Soft Elevation · Sudut Soft Elevation · Kepadatan Nyaman */
+    --border-width: 1px;
+    --shadow-card: 0 8px 24px -6px rgb(31 29 46 / 0.1), 0 2px 6px -2px rgb(31 29 46 / 0.05);
+    --shadow-elevated: 0 18px 40px -8px rgb(31 29 46 / 0.18);
+    --shadow-tactile-color: #dfdad9;
+
+    --radius-sm: 10px;
+    --radius-md: 16px;
+    --radius-lg: 22px;
+    --radius-btn: 12px;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 24px;
+    --space-card: 20px;
+    --space-section: 24px;
+    --control-height: 44px;
+
+    /* Tipografi: Plus Jakarta Sans + JetBrains Mono */
+    --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    --font-display: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    color-scheme: light;
+  }
+
+  /* 1b. Palet Bawaan: Rosé Pine (Dark) */
+  [data-theme="dark"] {
+    --color-bg: #191724;
+    --color-surface: #1f1d2e;
+    --color-surface-subtle: #26233a;
+    --color-surface-elevated: #2d2945;
+    --color-topbar-bg: rgb(31 29 46 / 0.88);
+    --color-text: #e0def4;
+    --color-text-muted: #b7b3d1;
+    --color-border: #403d52;
+    --color-input-border: #7b7699;
+
+    --color-primary: #9ccfd8;
+    --color-primary-hover: #bbe1e8;
+    --color-primary-fg: #191724;
+    --color-primary-text: #9ccfd8;
+    --color-primary-soft-bg: #233845;
+    --color-primary-soft-fg: #d6f0f5;
+    --color-primary-border: #4d8194;
+    --color-chip-border: var(--color-primary-border);
+    --color-focus: #bbe1e8;
+
+    --color-danger: #f87171;
+    --color-danger-hover: #fca5a5;
+    --color-danger-fg: #191724;
+    --color-danger-text: #fecaca;
+    --color-error-bg: #450a0a;
+    --color-error-fg: #fecaca;
+
+    --color-success: #79c08a;
+    --color-success-hover: #98d3a6;
+    --color-success-fg: #102415;
+    --color-success-bg: #15311c;
+    --color-success-fg-soft: #cdebd4;
+
+    --color-warn-bg: #451a03;
+    --color-warn-fg: #fde68a;
+    --color-warn-border: #f59e0b;
+
+    --color-info-bg: #082f49;
+    --color-info-fg: #bae6fd;
+    --color-info-border: #38bdf8;
+
+    --color-backdrop: rgb(10 9 16 / 0.68);
+    --shadow-card: 0 10px 28px -6px rgb(0 0 0 / 0.42), 0 2px 8px -2px rgb(0 0 0 / 0.28);
+    --shadow-elevated: 0 22px 48px rgb(0 0 0 / 0.6);
+    --shadow-tactile-color: #403d52;
+    color-scheme: dark;
+  }
+
+  /* 2. Palet Cadangan 1: Nordic Cobalt (RND-3E5A73 / RND-BAAA7A) */
+  [data-theme="light"][data-palette="cobalt"] {
+    --color-bg: #f2f1f3;
+    --color-surface: #fcfcfd;
+    --color-surface-subtle: #e6e3e8;
+    --color-surface-elevated: #fcfcfd;
+    --color-topbar-bg: rgb(252 252 253 / 0.88);
+    --color-text: #221d25;
+    --color-text-muted: #5d5464;
+    --color-border: #cbc4cf;
+    --color-input-border: #776b80;
+    --shadow-tactile-color: #cbc4cf;
+    --color-primary: #2b69ab;
+    --color-primary-hover: #24578f;
+    --color-primary-fg: #ffffff;
+    --color-primary-text: #255a93;
+    --color-primary-soft-bg: #dde8f3;
+    --color-primary-soft-fg: #183c62;
+    --color-primary-border: #8db6e2;
+    --color-chip-border: var(--color-primary-border);
+    --color-focus: #255a93;
+  }
+
+  [data-theme="dark"][data-palette="cobalt"] {
+    --color-bg: #151217;
+    --color-surface: #1f1b23;
+    --color-surface-subtle: #2c2730;
+    --color-surface-elevated: #342d39;
+    --color-topbar-bg: rgb(31 27 35 / 0.88);
+    --color-text: #ebe9ec;
+    --color-text-muted: #c0bac5;
+    --color-border: #4b4351;
+    --color-input-border: #877a90;
+    --shadow-tactile-color: #4b4351;
+    --color-primary: #88b6e7;
+    --color-primary-hover: #a9c8ea;
+    --color-primary-fg: #151217;
+    --color-primary-text: #88b6e7;
+    --color-primary-soft-bg: #203a56;
+    --color-primary-soft-fg: #c6dbf1;
+    --color-primary-border: #3178c4;
+    --color-chip-border: var(--color-primary-border);
+    --color-focus: #88b6e7;
+  }
+
+  /* 3. Palet Cadangan 2: Sage Berry (RND-A1C799 / RND-89B861) */
+  [data-theme="light"][data-palette="berry"] {
+    --color-bg: #f2f5ef;
+    --color-surface: #fcfdfc;
+    --color-surface-subtle: #e5ecdf;
+    --color-surface-elevated: #fcfdfc;
+    --color-topbar-bg: rgb(252 253 252 / 0.88);
+    --color-text: #212a18;
+    --color-text-muted: #51643f;
+    --color-border: #c9d7bc;
+    --color-input-border: #6a8452;
+    --shadow-tactile-color: #c9d7bc;
+    --color-primary: #ac2a76;
+    --color-primary-hover: #902362;
+    --color-primary-fg: #ffffff;
+    --color-primary-text: #a42870;
+    --color-primary-soft-bg: #f3ddea;
+    --color-primary-soft-fg: #631843;
+    --color-primary-border: #e38cbf;
+    --color-chip-border: var(--color-primary-border);
+    --color-focus: #a42870;
+  }
+
+  [data-theme="dark"][data-palette="berry"] {
+    --color-bg: #141a0f;
+    --color-surface: #1e2716;
+    --color-surface-subtle: #2b3621;
+    --color-surface-elevated: #334026;
+    --color-topbar-bg: rgb(30 39 22 / 0.88);
+    --color-text: #fafbf9;
+    --color-text-muted: #bfccb3;
+    --color-border: #495b39;
+    --color-input-border: #84a168;
+    --shadow-tactile-color: #495b39;
+    --color-primary: #eeaad2;
+    --color-primary-hover: #f2cae1;
+    --color-primary-fg: #141a0f;
+    --color-primary-text: #eeaad2;
+    --color-primary-soft-bg: #561f3f;
+    --color-primary-soft-fg: #f1c6df;
+    --color-primary-border: #c53087;
+    --color-chip-border: var(--color-primary-border);
+    --color-focus: #eeaad2;
+  }
+}

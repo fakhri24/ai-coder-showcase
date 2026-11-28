@@ -20,3 +20,10 @@
   - Link `https://pee-species-explore-tin.trycloudflare.com` tidak ditambahkan karena quick tunnel tersebut sudah tidak aktif (*Could not resolve host*).
 - **Keamanan (`apps/gallery/firestore.rules`)**:
   - Diterapkan aturan validasi ketat untuk `works`, `stars`, `watchers`, `comments` (tetap kompatibel dengan klien lama), dan `notifications` (khusus pemilik UID).
+
+
+## 2026-11-28 (v2): Migrasi Penuh ke Modern Vanilla JavaScript (`_templates/vanilla-verified-app`)
+- **Arsitektur**: Aplikasi utama galeri dimigrasi dari React 19 + Vite + TypeScript ke Modern Vanilla JavaScript ESM murni tanpa bundler (`index.html`, `src/core/`, `src/services/`, `src/ui/`, `src/styles/`), mengacu pada `/Users/fakhri246/project/_templates/vanilla-verified-app/`.
+- **Backup Sejarah React**: Kondisi sebelum migrasi diabadikan pada branch `archive/pre-vanilla` (commit `79ea5df`).
+- **Perbaikan Rules `existsAfter`**: Mengganti `getAfter(...) != null` dan `== null` pada aturan `works/{workId}` di `firestore.rules` menjadi `existsAfter(...)` dan `!existsAfter(...)` agar transaksi unstar tidak gagal.
+- **Standar Verifikasi**: Menggunakan `pnpm` dengan 7 lapis pemeriksaan (`validate:works`, `tsc --checkJs`, `Biome`, `tests/arch/`, `Vitest` + `fast-check`, `Playwright` + `@axe-core/playwright`, dan audit tangkapan layar Light/Dark/Mobile).

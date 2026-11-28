@@ -1,19 +1,32 @@
 {
   "name": "ai-coder-showcase",
+  "version": "2.0.0",
   "private": true,
-  "version": "0.0.0",
   "type": "module",
-  "workspaces": [
-    "apps/*",
-    "works/*",
-    "packages/*"
-  ],
+  "packageManager": "pnpm@12.18.0",
+  "description": "Galeri karya ekskul AI Coder berbasis Modern Vanilla JavaScript tanpa bundler.",
   "scripts": {
-    "dev": "npm run dev -w apps/gallery",
-    "build": "node scripts/build-all.mjs",
-    "lint": "npm run lint --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "validate:works": "node scripts/validate-works-registry.mjs",
-    "new-work": "node scripts/new-work.mjs"
+    "dev": "node ./scripts/dev-server.mjs",
+    "open": "node ./scripts/dev-server.mjs --open",
+    "build": "node ./scripts/build.mjs",
+    "preview": "node ./scripts/dev-server.mjs --dir=dist --port=4173 --no-reload",
+    "validate:works": "node ./scripts/validate-works-registry.mjs",
+    "new-work": "node ./scripts/new-work.mjs",
+    "check:types": "tsc -p jsconfig.json --noEmit",
+    "check:lint": "biome check src scripts tests",
+    "format": "biome check --write src scripts tests",
+    "test:arch": "vitest run tests/arch",
+    "test:unit": "vitest run tests/unit",
+    "test:e2e": "playwright test",
+    "verify": "pnpm validate:works && pnpm check:types && pnpm check:lint && pnpm test:arch && pnpm test:unit && pnpm test:e2e"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@axe-core/playwright": "^4.10.1",
+    "@biomejs/biome": "1.9.4",
+    "@playwright/test": "^1.51.0",
+    "fast-check": "^3.23.2",
+    "typescript": "^5.8.2",
+    "vitest": "^3.0.8"
   }
 }

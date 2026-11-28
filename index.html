@@ -1,0 +1,469 @@
+<!doctype html>
+<html lang="id" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23286983'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='sans-serif' font-size='28' font-weight='800' fill='%23ffffff'%3EAI%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <title>AI Coder Showcase</title>
+    <link rel="stylesheet" href="./src/styles/tokens.css" />
+    <link rel="stylesheet" href="./src/styles/components.css" />
+    <link rel="stylesheet" href="./src/styles/showcase.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Lewati ke konten utama</a>
+
+    <header class="app-header" data-ui="topbar">
+      <div class="header-inner">
+        <a class="brand-link" href="#/" data-action="go-home">AI Coder Showcase</a>
+
+        <div class="topbar-actions">
+          <button
+            type="button"
+            class="btn btn-sm btn-secondary"
+            data-action="toggle-theme"
+            data-ref="theme-btn"
+          >
+            🌙 Tema Gelap
+          </button>
+
+          <div class="auth-cluster" data-ref="auth-guest">
+            <button type="button" class="btn btn-sm btn-primary" data-action="sign-in">
+              Masuk dengan Google
+            </button>
+          </div>
+
+          <div class="auth-cluster" data-ref="auth-user" data-state="closed">
+            <div class="notif-wrap" data-ui="notif-container">
+              <button
+                type="button"
+                class="btn btn-secondary notif-trigger"
+                data-action="toggle-notif"
+                data-ref="notif-trigger"
+                aria-expanded="false"
+                aria-controls="notif-panel"
+                aria-label="Notifikasi"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  width="18"
+                  height="18"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+                  <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+                </svg>
+                <span class="notif-badge" data-ref="notif-badge" aria-hidden="true" hidden>0</span>
+              </button>
+
+              <div
+                id="notif-panel"
+                class="notif-panel"
+                data-ref="notif-panel"
+                data-state="closed"
+                role="region"
+                aria-label="Daftar notifikasi"
+              >
+                <div class="notif-head">
+                  <h2 class="notif-title">Notifikasi</h2>
+                  <button
+                    type="button"
+                    class="btn btn-sm btn-ghost"
+                    data-action="mark-all-read"
+                    data-ref="mark-all-read-btn"
+                    hidden
+                  >
+                    Tandai semua dibaca
+                  </button>
+                </div>
+                <p class="notif-empty" data-ref="notif-empty">
+                  Belum ada notifikasi. Buka halaman karyamu lalu klik <strong>Ini Karyaku</strong> supaya
+                  langsung tahu saat teman memberi masukan.
+                </p>
+                <ul class="notif-list" data-ref="notif-list"></ul>
+              </div>
+            </div>
+
+            <div class="user-chip">
+              <img class="avatar-sm" data-ref="user-avatar" src="" alt="" hidden />
+              <span class="avatar-fallback-sm" data-ref="user-initial" aria-hidden="true">U</span>
+              <span class="user-name" data-ref="user-name">Pengguna</span>
+              <button type="button" class="btn btn-sm btn-ghost" data-action="sign-out">
+                Keluar
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="app-main" data-ui="app-root">
+      <div class="alert-banner" data-ref="error-banner" data-state="closed" role="alert"></div>
+
+      <div class="gallery-stack" data-ui="gallery-view" data-state="open">
+        <header class="gallery-hero">
+          <h1 class="gallery-heading">Karya Ekskul AI Coder</h1>
+          <p class="gallery-sub">Coba langsung karya-karya di bawah ini — tidak perlu login.</p>
+        </header>
+
+        <section class="gallery-section" data-ref="featured-section" aria-label="Karya Pilihan Acak">
+          <div class="section-head">
+            <h2 class="section-title"><span aria-hidden="true">🎲</span> Karya Pilihan Acak</h2>
+            <span class="badge badge-primary">Sorotan</span>
+          </div>
+          <div class="gallery-grid" data-ref="featured-grid"></div>
+        </section>
+
+        <section class="gallery-section" aria-label="Karya Terbaru">
+          <div class="section-head">
+            <h2 class="section-title"><span aria-hidden="true">✨</span> Karya Terbaru</h2>
+            <span class="badge" data-ref="recent-count">0 karya</span>
+          </div>
+          <div class="gallery-grid" data-ref="recent-grid"></div>
+        </section>
+      </div>
+
+      <section class="detail-stack" data-ui="detail-view" data-state="closed" aria-label="Detail Karya">
+        <header class="detail-header">
+          <div>
+            <a class="back-link" href="#/" data-action="go-home">← Kembali ke galeri</a>
+          </div>
+          <div class="detail-row">
+            <div>
+              <h1 class="detail-title" data-ref="detail-title">Memuat karya...</h1>
+              <p class="detail-authors" data-ref="detail-authors"></p>
+              <p class="watching-note" data-ref="watching-note" hidden>
+                🔔 Pembuat aktif memantau komentar
+              </p>
+            </div>
+
+            <div class="detail-actions">
+              <div class="detail-actions" role="group" aria-label="Pengaturan notifikasi karya">
+                <button
+                  type="button"
+                  class="btn btn-sm"
+                  data-action="toggle-creator"
+                  data-ref="creator-btn"
+                  data-variant="creator"
+                  data-active="false"
+                  aria-pressed="false"
+                >
+                  🛠️ Ini Karyaku
+                </button>
+                <button
+                  type="button"
+                  class="btn btn-sm"
+                  data-action="toggle-follower"
+                  data-ref="follower-btn"
+                  data-variant="follower"
+                  data-active="false"
+                  aria-pressed="false"
+                >
+                  🔔 Ikuti Notif
+                </button>
+              </div>
+
+              <button
+                type="button"
+                class="btn btn-sm"
+                data-action="toggle-star"
+                data-ref="star-btn"
+                data-active="false"
+                aria-pressed="false"
+              >
+                <span class="visually-hidden">Beri bintang, jumlah saat ini </span>
+                <span data-ref="star-icon" aria-hidden="true">☆</span>
+                <span data-ref="star-count">0</span>
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <iframe
+          class="work-frame"
+          data-ref="work-iframe"
+          src="about:blank"
+          title="Pratinjau karya"
+          allow="fullscreen; clipboard-write"
+        ></iframe>
+
+        <div class="frame-actions" data-ref="external-actions" hidden>
+          <button type="button" class="btn btn-sm btn-secondary" data-action="reload-frame">
+            ↻ Muat ulang versi terbaru
+          </button>
+          <a
+            class="external-link"
+            data-ref="external-link"
+            href="#/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Buka di tab baru ↗
+          </a>
+        </div>
+
+        <section class="comments-section" data-ref="comments-section">
+          <div class="comments-head">
+            <h2 class="panel-heading">Komentar &amp; Masukan</h2>
+            <span class="badge badge-success" data-ref="resolved-summary" hidden>0/0 dituntaskan</span>
+          </div>
+
+          <div class="signin-prompt" data-ref="comment-signin">
+            <p>Masuk dengan Google untuk memberi ulasan, saran, atau laporan bug.</p>
+            <button type="button" class="btn btn-sm btn-primary" data-action="sign-in">
+              Masuk dengan Google
+            </button>
+          </div>
+
+          <form class="comment-form" data-ui="comment-form" data-action="submit-comment" hidden>
+            <div class="chip-row" role="group" aria-label="Kategori komentar">
+              <button
+                type="button"
+                class="tag-chip"
+                data-action="pick-category"
+                data-category="praise"
+                aria-pressed="true"
+              >
+                ⭐ Apresiasi
+              </button>
+              <button
+                type="button"
+                class="tag-chip"
+                data-action="pick-category"
+                data-category="suggestion"
+                aria-pressed="false"
+              >
+                💡 Saran
+              </button>
+              <button
+                type="button"
+                class="tag-chip"
+                data-action="pick-category"
+                data-category="bug"
+                aria-pressed="false"
+              >
+                🐛 Bug
+              </button>
+            </div>
+
+            <label class="visually-hidden" for="comment-textarea">Tulis komentar</label>
+            <textarea
+              id="comment-textarea"
+              class="input autogrow-textarea"
+              data-ref="comment-input"
+              maxlength="1000"
+              rows="3"
+              placeholder="Tulis apresiasi atau kesanmu setelah mencoba karya ini..."
+              required
+            ></textarea>
+
+            <div class="comment-footer">
+              <span class="field-hint" data-ref="comment-count">0/1000</span>
+              <button type="submit" class="btn btn-sm btn-primary" data-ref="comment-submit">
+                Kirim
+              </button>
+            </div>
+          </form>
+
+          <div
+            class="chip-row"
+            data-ref="comment-filters"
+            role="group"
+            aria-label="Filter kategori komentar"
+            hidden
+          >
+            <button
+              type="button"
+              class="tag-chip"
+              data-action="filter-comments"
+              data-filter="all"
+              aria-pressed="true"
+            >
+              Semua (0)
+            </button>
+            <button
+              type="button"
+              class="tag-chip"
+              data-action="filter-comments"
+              data-filter="bug"
+              aria-pressed="false"
+            >
+              🐛 Bug (0)
+            </button>
+            <button
+              type="button"
+              class="tag-chip"
+              data-action="filter-comments"
+              data-filter="suggestion"
+              aria-pressed="false"
+            >
+              💡 Saran (0)
+            </button>
+            <button
+              type="button"
+              class="tag-chip"
+              data-action="filter-comments"
+              data-filter="praise"
+              aria-pressed="false"
+            >
+              ⭐ Apresiasi (0)
+            </button>
+          </div>
+
+          <p class="field-hint" data-ref="comment-empty">
+            Belum ada komentar. Jadilah yang pertama memberi masukan!
+          </p>
+          <ul class="comment-list" data-ref="comment-list"></ul>
+        </section>
+      </section>
+
+      <section
+        class="panel-card notfound-card"
+        data-ui="notfound-view"
+        data-state="closed"
+        aria-label="Karya tidak ditemukan"
+      >
+        <h1 class="panel-heading">Karya tidak ditemukan</h1>
+        <p class="gallery-sub">Periksa kembali alamat URL atau kembali ke daftar karya.</p>
+        <a class="btn btn-primary" href="#/" data-action="go-home">← Kembali ke galeri</a>
+      </section>
+    </main>
+
+    <div class="toast-region" popover="manual" data-ref="toast-region" aria-live="polite"></div>
+
+    <template data-ref="tpl-work-card">
+      <a class="work-card" href="#/" data-ui="work-card">
+        <img class="work-thumb" src="" alt="" loading="lazy" data-ref="thumb" />
+        <div class="work-body">
+          <h3 class="work-title" data-ref="title"></h3>
+          <p class="work-desc" data-ref="desc"></p>
+          <div class="work-meta">
+            <span data-ref="stars"></span>
+            <span data-ref="category"></span>
+          </div>
+        </div>
+      </a>
+    </template>
+
+    <template data-ref="tpl-notif-item">
+      <li class="notif-item" data-ui="notif-item">
+        <button type="button" class="notif-item-btn" data-action="open-notif" data-unread="false">
+          <img class="avatar-sm" src="" alt="" data-ref="avatar" hidden />
+          <span class="avatar-fallback-sm" data-ref="avatar-fallback" aria-hidden="true">?</span>
+          <div class="notif-item-body">
+            <div class="notif-item-top">
+              <span class="tag-pill" data-ref="tag" data-category="praise"></span>
+              <span class="comment-date" data-ref="date"></span>
+            </div>
+            <p class="notif-summary" data-ref="summary"></p>
+            <p class="notif-preview" data-ref="preview"></p>
+          </div>
+          <span class="notif-dot" data-ref="dot" aria-hidden="true" hidden></span>
+        </button>
+      </li>
+    </template>
+
+    <template data-ref="tpl-comment-item">
+      <li class="comment-item" data-ui="comment-item" data-resolved="false">
+        <img class="avatar-sm" src="" alt="" data-ref="avatar" hidden />
+        <span class="avatar-fallback-sm" data-ref="avatar-fallback" aria-hidden="true">?</span>
+        <div class="comment-body">
+          <div class="comment-meta">
+            <span class="comment-author" data-ref="author"></span>
+            <span class="badge badge-primary" data-ref="creator-badge" hidden>Pembuat Karya</span>
+            <span class="tag-pill" data-ref="category-badge" data-category="praise"></span>
+            <span class="tag-pill" data-ref="resolved-badge" data-category="resolved" hidden></span>
+            <span class="comment-date" data-ref="date"></span>
+          </div>
+          <p class="comment-text" data-ref="text"></p>
+          <div class="chip-row" data-ref="actions" hidden>
+            <button
+              type="button"
+              class="btn btn-sm btn-secondary"
+              data-action="toggle-reply"
+              data-ref="reply-toggle-btn"
+            >
+              Balas
+            </button>
+            <button
+              type="button"
+              class="btn btn-sm"
+              data-action="toggle-resolve"
+              data-ref="resolve-btn"
+              hidden
+            >
+              Tandai Diperbaiki
+            </button>
+          </div>
+          <form class="reply-form" data-ui="reply-form" data-action="submit-reply" data-ref="reply-form" hidden>
+            <textarea
+              class="input"
+              data-ref="reply-input"
+              maxlength="1000"
+              rows="2"
+              placeholder="Tulis balasan..."
+              required
+            ></textarea>
+            <div class="reply-actions">
+              <button type="button" class="btn btn-sm btn-secondary" data-action="cancel-reply">
+                Batal
+              </button>
+              <button type="submit" class="btn btn-sm btn-primary">Kirim Balasan</button>
+            </div>
+          </form>
+          <ul class="reply-list" data-ref="reply-list" hidden></ul>
+        </div>
+      </li>
+    </template>
+
+    <template data-ref="tpl-reply-item">
+      <li class="reply-item" data-ui="reply-item">
+        <img class="avatar-sm" src="" alt="" data-ref="avatar" hidden />
+        <span class="avatar-fallback-sm" data-ref="avatar-fallback" aria-hidden="true">?</span>
+        <div class="comment-body">
+          <div class="comment-meta">
+            <span class="comment-author" data-ref="author"></span>
+            <span class="badge badge-primary" data-ref="creator-badge" hidden>Pembuat Karya</span>
+            <span class="comment-date" data-ref="date"></span>
+          </div>
+          <p class="comment-text" data-ref="text"></p>
+        </div>
+      </li>
+    </template>
+
+    <template data-ref="tpl-toast">
+      <div class="toast-item" data-ui="toast-item" data-tone="info">
+        <div class="toast-body">
+          <div class="toast-title" data-ref="toast-title">Info</div>
+          <p data-ref="toast-text"></p>
+        </div>
+        <button
+          type="button"
+          class="btn btn-sm btn-ghost"
+          data-action="dismiss-toast"
+          aria-label="Tutup notifikasi"
+        >
+          <span aria-hidden="true">✕</span>
+        </button>
+      </div>
+    </template>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

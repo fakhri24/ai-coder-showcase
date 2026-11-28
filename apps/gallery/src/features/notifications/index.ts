@@ -1,5 +1,0 @@
-export { NotificationBell } from './components/NotificationBell'
-export { WatchWorkButtons } from './components/WatchWorkButtons'
-export { useWorkWatchers } from './hooks/useWorkWatchers'
-export { fanOutNotifications } from './services/notificationsService'
-export type { WatcherRole } from './types'
