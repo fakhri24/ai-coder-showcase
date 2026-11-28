@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400" viewBox="0 0 640 400">
+  <defs>
+    <linearGradient id="bg_stumble-rush" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2b2450"/>
+      <stop offset="58%" stop-color="#5b4bdb"/>
+      <stop offset="100%" stop-color="#65d6ff"/>
+    </linearGradient>
+    <filter id="glow_sr" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="4" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <rect width="640" height="400" fill="url(#bg_stumble-rush)"/>
+
+  <!-- Background decorative confetti & clouds -->
+  <circle cx="520" cy="76" r="24" fill="#fff7e8" opacity="0.16"/>
+  <circle cx="548" cy="78" r="18" fill="#fff7e8" opacity="0.16"/>
+  <circle cx="496" cy="82" r="16" fill="#fff7e8" opacity="0.16"/>
+  <rect x="430" y="114" width="12" height="12" rx="3" fill="#ffd23f" opacity="0.7" transform="rotate(20 436 120)"/>
+  <rect x="576" y="138" width="10" height="10" rx="2" fill="#38dfc4" opacity="0.75" transform="rotate(-18 581 143)"/>
+  <circle cx="352" cy="96" r="6" fill="#ff5d73" opacity="0.8"/>
+
+  <!-- 3D Obstacle Track Platforms -->
+  <!-- Back-right goal platform (Yellow) -->
+  <rect x="424" y="218" width="148" height="36" rx="12" fill="#e7a900"/>
+  <rect x="424" y="206" width="148" height="32" rx="12" fill="#ffd23f"/>
+
+  <!-- Middle obstacle platform (Pink) -->
+  <rect x="242" y="266" width="164" height="38" rx="12" fill="#c83054"/>
+  <rect x="242" y="254" width="164" height="34" rx="12" fill="#ff5d73"/>
+
+  <!-- Front-left start platform (Teal) -->
+  <rect x="68" y="316" width="168" height="38" rx="12" fill="#1fa893"/>
+  <rect x="68" y="304" width="168" height="34" rx="12" fill="#38dfc4"/>
+
+  <!-- Rotating Sweeper Obstacle on Middle Platform -->
+  <rect x="314" y="220" width="20" height="42" rx="8" fill="#2b2450"/>
+  <rect x="260" y="226" width="128" height="16" rx="8" fill="#ffd23f" stroke="#2b2450" stroke-width="3" transform="rotate(-10 324 234)"/>
+  <circle cx="324" cy="234" r="9" fill="#fff7e8" stroke="#2b2450" stroke-width="3"/>
+
+  <!-- Runner Character jumping from Teal to Pink -->
+  <g filter="url(#glow_sr)">
+    <!-- Legs -->
+    <rect x="164" y="262" width="14" height="24" rx="7" fill="#fff7e8" transform="rotate(18 171 274)"/>
+    <rect x="190" y="266" width="14" height="22" rx="7" fill="#fff7e8" transform="rotate(-22 197 277)"/>
+    <!-- Torso -->
+    <rect x="156" y="212" width="54" height="58" rx="26" fill="#ff5d73" stroke="#2b2450" stroke-width="3"/>
+    <!-- Head -->
+    <circle cx="183" cy="194" r="24" fill="#fff7e8" stroke="#2b2450" stroke-width="3"/>
+    <!-- Eyes -->
+    <circle cx="177" cy="193" r="3.5" fill="#2b2450"/>
+    <circle cx="192" cy="193" r="3.5" fill="#2b2450"/>
+    <!-- Crown above runner -->
+    <polygon points="168,162 173,144 183,154 193,144 198,162" fill="#ffd23f" stroke="#2b2450" stroke-width="2.5" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Champion Crown on Finish Platform -->
+  <g filter="url(#glow_sr)">
+    <polygon points="476,188 483,158 498,174 513,158 520,188" fill="#ffd23f" stroke="#2b2450" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="476" y="186" width="44" height="10" rx="4" fill="#fff7e8" stroke="#2b2450" stroke-width="2.5"/>
+  </g>
+
+  <!-- Badge Top -->
+  <rect x="40" y="36" width="48" height="48" rx="12" fill="rgba(255,247,232,0.16)" stroke="#ffd23f" stroke-width="1.5"/>
+  <text x="64" y="69" font-size="24" text-anchor="middle">🏆</text>
+
+  <!-- Title & Subtitle -->
+  <text x="104" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#fff7e8">Stumble Rush</text>
+  <text x="104" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#ffd23f">Turnamen Obstacle 3D</text>
+</svg>

@@ -394,5 +394,17 @@
     "thumbnailFile": "thumbnail.svg",
     "hostingMode": "external",
     "externalUrl": "https://nowhoop.github.io/coer/"
+  },
+  {
+    "slug": "stumble-rush",
+    "title": "Stumble Rush — Turnamen Obstacle 3D",
+    "description": "Game turnamen obstacle 3D seru dalam 3 babak — bersaing dengan 30 pemain melewati 3 biome rintangan untuk menjadi satu juara!",
+    "authorNames": [
+      "RIFA RAISA AZKIYA"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://rifaraisa29-oss.github.io/Stumble-rush/"
   }
 ]
