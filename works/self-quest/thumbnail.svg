@@ -30,5 +30,5 @@
 
   <!-- Title & Subtitle -->
   <text x="104" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#ffffff">SELF QUEST</text>
-  <text x="104" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#D9A441">Discover Your Values & Choices</text>
+  <text x="104" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#D9A441">Discover Your Values &amp; Choices</text>
 </svg>

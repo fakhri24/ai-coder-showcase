@@ -229,8 +229,8 @@
   },
   {
     "slug": "mario-bross",
-    "title": "Mario Neon 3D",
-    "description": "Platformer aksi arcade terinspirasi Mario dengan sentuhan estetika neon 3D dan animasi rintangan futuristik.",
+    "title": "Mario 2D Adventure",
+    "description": "Game platformer pixel klasik 2D terinspirasi Mario dengan kontrol responsif, koin, dan rintangan arcade.",
     "authorNames": [
       "AZKIYA NURUL AULIA AZZAHRA"
     ],
@@ -262,5 +262,113 @@
     "thumbnailFile": "thumbnail.svg",
     "hostingMode": "external",
     "externalUrl": "https://rinda1405.github.io/self-quest/"
+  },
+  {
+    "slug": "blocky-run",
+    "title": "Temple Run 3D - Mini Runner",
+    "description": "Game endless runner 3D bertema kuil dengan kontrol lari, lompat, dan menghindar rintangan secara cepat.",
+    "authorNames": [
+      "KAYYISA ZAHIRA NANDYTA"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://ayranandyta.github.io/Blocky-Run/"
+  },
+  {
+    "slug": "survival-block",
+    "title": "Survival Block 3D - Game Voxel",
+    "description": "Game bertahan hidup dunia voxel 3D dengan eksplorasi blok, pengumpulan sumber daya, dan tantangan survival.",
+    "authorNames": [
+      "ZAFINA NISA ISTIQOMAH"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://fin8-blip.github.io/survival-block/"
+  },
+  {
+    "slug": "skyhop",
+    "title": "Skyhop — Parkour Langit 3D",
+    "description": "Game parkour 3D melintasi platform langit melayang dengan tantangan lompatan presisi dan ketinggian.",
+    "authorNames": [
+      "ARUMI NAJWA"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://aruminajwa.github.io/skyhop/"
+  },
+  {
+    "slug": "crystal-parkour",
+    "title": "Crystal Parkour — Game Arcade 2D",
+    "description": "Game arcade parkour 2D bernuansa kristal dengan rintangan platform dinamis dan kontrol lompat responsif.",
+    "authorNames": [
+      "SYAKIRA KHAIRUNNISA ARMMAWADIN"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://syakirakhairunnisa23.github.io/crystal-parkour/"
+  },
+  {
+    "slug": "emotion-run",
+    "title": "EMOTION RUN — Catch the Right Feeling",
+    "description": "Game edukasi interaktif untuk mengenali dan menangkap emosi yang tepat dalam berbagai situasi secara menyenangkan.",
+    "authorNames": [
+      "Rinda Tatu Aisyah, S.Psi."
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://rinda1405.github.io/emotion-run/"
+  },
+  {
+    "slug": "hydrogen-0",
+    "title": "CUBIX 3D — Roll the Block Puzzle",
+    "description": "Game puzzle 3D menggulingkan balok melintasi ubin untuk mencapai target dengan strategi langkah yang tepat.",
+    "authorNames": [
+      "Fakhri Fadllillah"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://fakhri24.github.io/hydrogen-0/"
+  },
+  {
+    "slug": "blok-blast",
+    "title": "Blok Blast",
+    "description": "Game puzzle susun balok neon untuk mengisi baris dan kolom serta mengejar skor tertinggi.",
+    "authorNames": [
+      "NUZULUL HAWA AULIA"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://hawaa4ai.github.io/blok-blast/"
+  },
+  {
+    "slug": "key-hunter",
+    "title": "KEY HUNTER",
+    "description": "Game labirin first-person bergaya tactical shooter — kumpulkan semua kunci, hindari penjaga patroli, dan temukan jalan keluar.",
+    "authorNames": [
+      "GHINA QONITA DZAKIYYA"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://ghinqonitaaz-prog.github.io/key-hunter/"
+  },
+  {
+    "slug": "segar-juice-bar",
+    "title": "SEGAR! — Kedai Jus Pixel Art",
+    "description": "Game simulasi kedai jus bergaya pixel art — geser meja, racik bahan buah segar, dan layani pesanan pelanggan.",
+    "authorNames": [
+      "AIRA RANIAH YASMIN AZRI"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://airaran-qterw-a-3.github.io/segar-juice-bar/"
   }
 ]

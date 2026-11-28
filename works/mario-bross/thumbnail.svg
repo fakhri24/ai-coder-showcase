@@ -31,6 +31,6 @@
   <text x="64" y="70" font-size="24" text-anchor="middle">🍄</text>
 
   <!-- Title & Subtitle -->
-  <text x="104" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#ffffff">Mario Neon 3D</text>
-  <text x="104" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#ef4444">Futuristic Arcade Platformer</text>
+  <text x="104" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#ffffff">Mario 2D Adventure</text>
+  <text x="104" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#ef4444">Classic Pixel Platformer</text>
 </svg>

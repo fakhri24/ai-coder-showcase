@@ -1,45 +1,276 @@
 rules_version = '2';
 
-// Deploy with: firebase deploy --only firestore:rules
-// (or paste into Firebase Console → Firestore Database → Rules)
+// Deploy with: firebase deploy --only firestore:rules --project ai-coder-showcase
+// (or paste into Firebase Console -> Firestore Database -> Rules)
+//
+// ===============================================================
+// Assumed Data Model
+// ===============================================================
+//
+// Collection: works/{workId}
+//   - slug: string (required, equals workId)
+//   - starCount: int (required, >= 0, moves by +/-1 with stars/{uid})
+//
+// Subcollection: works/{workId}/stars/{uid}
+//   - uid: string (required, immutable, equals uid)
+//   - workId: string (required, immutable, equals workId)
+//   - createdAt: timestamp (required, immutable, == request.time)
+//
+// Subcollection: works/{workId}/watchers/{uid}
+//   - uid: string (required, immutable, equals uid)
+//   - role: string ('creator' | 'follower')
+//   - displayName: string (required, 1..80 chars)
+//   - workSlug: string (required, immutable, equals workId)
+//   - createdAt: timestamp (required, immutable)
+//
+// Subcollection: works/{workId}/comments/{commentId}
+//   - authorUid: string (required, immutable, == request.auth.uid)
+//   - authorName: string (required, 1..80 chars)
+//   - authorPhotoUrl: string | null (optional http/https URL <= 500 chars)
+//   - text: string (required, 1..1000 chars)
+//   - category: string (optional for legacy compatibility: 'bug' | 'suggestion' | 'praise' | 'reply')
+//   - parentId: string | null (optional for replies, 1..128 chars)
+//   - resolved: bool (optional on create = false; toggled by comment author or work creator)
+//   - resolvedByName: string | null (1..80 chars when resolved == true)
+//   - resolvedAt: timestamp | null (== request.time when resolved == true)
+//   - createdAt: timestamp (required, immutable, == request.time on create)
+//
+// Subcollection: users/{uid}/notifications/{notifId}
+//   - recipientUid: string (required, equals uid)
+//   - senderUid: string (required, == request.auth.uid, != uid)
+//   - senderName: string (required, 1..80 chars)
+//   - senderPhotoUrl: string | null (optional http/https URL <= 500 chars)
+//   - workSlug: string (required, 1..100 chars)
+//   - workTitle: string (required, 1..120 chars)
+//   - commentId: string (required, 1..128 chars)
+//   - type: string ('comment' | 'reply' | 'resolved')
+//   - category: string ('bug' | 'suggestion' | 'praise' | 'reply')
+//   - previewText: string (required, 1..200 chars)
+//   - read: bool (false on create; user can toggle bool)
+//   - createdAt: timestamp (required, == request.time on create)
+//
+// ===============================================================
+
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() > 0 && val.size() <= maxLen;
+    }
+
+    function isValidOptionalPhotoUrl(val) {
+      return val == null ||
+        (val is string && val.size() <= 500 &&
+          (val.matches('^https://.*') || val.matches('^http://.*')));
+    }
+
+    function isWorkCreator(workId) {
+      return isAuthenticated() &&
+        exists(/databases/$(database)/documents/works/$(workId)/watchers/$(request.auth.uid)) &&
+        get(/databases/$(database)/documents/works/$(workId)/watchers/$(request.auth.uid)).data.role == 'creator';
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidWatcher(data, uid, workId) {
+      return data.keys().hasAll(['uid', 'role', 'displayName', 'workSlug', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'role', 'displayName', 'workSlug', 'createdAt']) &&
+        data.uid == uid &&
+        data.workSlug == workId &&
+        data.role in ['creator', 'follower'] &&
+        isNonEmptyString(data.displayName, 80) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidCommentCreate(data) {
+      return data.keys().hasAll(['authorUid', 'authorName', 'authorPhotoUrl', 'text', 'createdAt']) &&
+        data.keys().hasOnly([
+          'authorUid',
+          'authorName',
+          'authorPhotoUrl',
+          'text',
+          'category',
+          'parentId',
+          'resolved',
+          'resolvedByName',
+          'resolvedAt',
+          'createdAt'
+        ]) &&
+        data.authorUid == request.auth.uid &&
+        isNonEmptyString(data.authorName, 80) &&
+        isValidOptionalPhotoUrl(data.authorPhotoUrl) &&
+        isNonEmptyString(data.text, 1000) &&
+        data.createdAt == request.time &&
+        (!('category' in data) || data.category in ['bug', 'suggestion', 'praise', 'reply']) &&
+        (!('parentId' in data) || data.parentId == null || isNonEmptyString(data.parentId, 128)) &&
+        (!('resolved' in data) || data.resolved == false) &&
+        (!('resolvedByName' in data) || data.resolvedByName == null) &&
+        (!('resolvedAt' in data) || data.resolvedAt == null);
+    }
+
+    function isValidResolveUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['resolved', 'resolvedByName', 'resolvedAt']) &&
+        request.resource.data.resolved is bool &&
+        (
+          (
+            request.resource.data.resolved == true &&
+            isNonEmptyString(request.resource.data.resolvedByName, 80) &&
+            request.resource.data.resolvedAt == request.time
+          ) ||
+          (
+            request.resource.data.resolved == false &&
+            request.resource.data.resolvedByName == null &&
+            request.resource.data.resolvedAt == null
+          )
+        );
+    }
+
+    function isValidAuthorTextUpdate() {
+      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text']) &&
+        isNonEmptyString(request.resource.data.text, 1000);
+    }
+
+    function isValidNotificationCreate(data, uid) {
+      return data.keys().hasAll([
+          'recipientUid',
+          'senderUid',
+          'senderName',
+          'senderPhotoUrl',
+          'workSlug',
+          'workTitle',
+          'commentId',
+          'type',
+          'category',
+          'previewText',
+          'read',
+          'createdAt'
+        ]) &&
+        data.keys().hasOnly([
+          'recipientUid',
+          'senderUid',
+          'senderName',
+          'senderPhotoUrl',
+          'workSlug',
+          'workTitle',
+          'commentId',
+          'type',
+          'category',
+          'previewText',
+          'read',
+          'createdAt'
+        ]) &&
+        data.recipientUid == uid &&
+        data.senderUid == request.auth.uid &&
+        data.senderUid != uid &&
+        isNonEmptyString(data.senderName, 80) &&
+        isValidOptionalPhotoUrl(data.senderPhotoUrl) &&
+        isNonEmptyString(data.workSlug, 100) &&
+        isNonEmptyString(data.workTitle, 120) &&
+        isNonEmptyString(data.commentId, 128) &&
+        data.type in ['comment', 'reply', 'resolved'] &&
+        data.category in ['bug', 'suggestion', 'praise', 'reply'] &&
+        isNonEmptyString(data.previewText, 200) &&
+        data.read == false &&
+        data.createdAt == request.time;
+    }
+
+    // ===============================================================
+    // Collections
+    // ===============================================================
+
     match /works/{workId} {
+      // Public showcase gallery works metadata & star counts
       allow read: if true;
 
-      // Metadata (title/description/etc.) is never written from the client —
-      // it's created/edited manually via the Firebase Console when a work is
-      // added (see CONTRIBUTING.md). The one exception is starCount, which
-      // moves by exactly +/-1 alongside a stars/{uid} create or delete below.
-      allow update: if request.auth != null
-                    && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['starCount'])
-                    && (
-                      request.resource.data.starCount == resource.data.starCount + 1 ||
-                      request.resource.data.starCount == resource.data.starCount - 1
-                    );
-      allow create, delete: if false;
+      allow create: if isAuthenticated() &&
+        request.resource.data.keys().hasAll(['slug', 'starCount']) &&
+        request.resource.data.keys().hasOnly(['slug', 'starCount']) &&
+        request.resource.data.slug == workId &&
+        request.resource.data.starCount == 1 &&
+        existsAfter(/databases/$(database)/documents/works/$(workId)/stars/$(request.auth.uid));
+
+      allow update: if isAuthenticated() &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['starCount']) &&
+        request.resource.data.starCount is int &&
+        request.resource.data.starCount >= 0 &&
+        (
+          (
+            request.resource.data.starCount == resource.data.starCount + 1 &&
+            !exists(/databases/$(database)/documents/works/$(workId)/stars/$(request.auth.uid)) &&
+            existsAfter(/databases/$(database)/documents/works/$(workId)/stars/$(request.auth.uid))
+          ) ||
+          (
+            request.resource.data.starCount == resource.data.starCount - 1 &&
+            exists(/databases/$(database)/documents/works/$(workId)/stars/$(request.auth.uid)) &&
+            !existsAfter(/databases/$(database)/documents/works/$(workId)/stars/$(request.auth.uid))
+          )
+        );
+
+      allow delete: if false;
 
       match /stars/{uid} {
         allow read: if true;
-        allow create: if request.auth != null
-                      && request.auth.uid == uid
-                      && request.resource.data.uid == uid
-                      && request.resource.data.workId == workId;
-        allow delete: if request.auth != null && request.auth.uid == uid;
+        allow create: if isOwner(uid) &&
+          request.resource.data.keys().hasAll(['uid', 'workId', 'createdAt']) &&
+          request.resource.data.keys().hasOnly(['uid', 'workId', 'createdAt']) &&
+          request.resource.data.uid == uid &&
+          request.resource.data.workId == workId &&
+          request.resource.data.createdAt == request.time;
+        allow delete: if isOwner(uid);
         allow update: if false;
+      }
+
+      match /watchers/{uid} {
+        // Contains no PII (only uid, role, displayName, workSlug, createdAt)
+        allow read: if true;
+        allow create: if isOwner(uid) &&
+          isValidWatcher(request.resource.data, uid, workId) &&
+          request.resource.data.createdAt == request.time;
+        allow update: if isOwner(uid) &&
+          isValidWatcher(request.resource.data, uid, workId) &&
+          request.resource.data.uid == resource.data.uid &&
+          request.resource.data.workSlug == resource.data.workSlug &&
+          request.resource.data.createdAt == resource.data.createdAt;
+        allow delete: if isOwner(uid);
       }
 
       match /comments/{commentId} {
         allow read: if true;
-        allow create: if request.auth != null
-                      && request.resource.data.authorUid == request.auth.uid
-                      && request.resource.data.text is string
-                      && request.resource.data.text.size() > 0
-                      && request.resource.data.text.size() < 1000;
-        allow update, delete: if request.auth != null
-                               && request.auth.uid == resource.data.authorUid;
+        allow create: if isAuthenticated() && isValidCommentCreate(request.resource.data);
+        allow update: if isAuthenticated() && (
+          (request.auth.uid == resource.data.authorUid && isValidAuthorTextUpdate()) ||
+          ((request.auth.uid == resource.data.authorUid || isWorkCreator(workId)) && isValidResolveUpdate())
+        );
+        allow delete: if isAuthenticated() && request.auth.uid == resource.data.authorUid;
       }
+    }
+
+    match /users/{uid}/notifications/{notifId} {
+      allow read: if isOwner(uid);
+      allow create: if isAuthenticated() && isValidNotificationCreate(request.resource.data, uid);
+      allow update: if isOwner(uid) &&
+        request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read']) &&
+        request.resource.data.read is bool;
+      allow delete: if isOwner(uid);
+    }
+
+    // Default deny for everything else
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

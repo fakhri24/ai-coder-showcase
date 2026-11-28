@@ -31,5 +31,5 @@
 
   <!-- Title & Subtitle -->
   <text x="104" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#ffffff">Adventure Goals Tracker</text>
-  <text x="104" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#38bdf8">Bucket List & Progress Journey</text>
+  <text x="104" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#38bdf8">Bucket List &amp; Progress Journey</text>
 </svg>

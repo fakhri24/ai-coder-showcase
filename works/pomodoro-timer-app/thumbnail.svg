@@ -28,5 +28,5 @@
 
   <!-- Title & Subtitle -->
   <text x="104" y="58" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="800" fill="#ffffff">Pomodoro Timer</text>
-  <text x="104" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#ef4444">Structured Productivity & Focus</text>
+  <text x="104" y="78" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="500" fill="#ef4444">Structured Productivity &amp; Focus</text>
 </svg>

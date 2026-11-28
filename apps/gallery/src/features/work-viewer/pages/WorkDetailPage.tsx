@@ -14,11 +14,11 @@ export function WorkDetailPage() {
   }
 
   return (
-    <section className={styles.page}>
+    <section key={work.slug} className={styles.page}>
       <WorkHeader work={work} />
       <WorkFrame work={work} />
       <div className={styles.commentsWrap}>
-        <CommentSection workId={work.slug} />
+        <CommentSection workId={work.slug} workTitle={work.title} />
       </div>
     </section>
   )
