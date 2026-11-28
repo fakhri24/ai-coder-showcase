@@ -370,5 +370,17 @@
     "thumbnailFile": "thumbnail.svg",
     "hostingMode": "external",
     "externalUrl": "https://airaran-qterw-a-3.github.io/segar-juice-bar/"
+  },
+  {
+    "slug": "nebula-assault",
+    "title": "Space Defender — Nebula Assault",
+    "description": "Game arcade tembak-menembak antariksa berlatar nebula bercahaya dengan kontrol responsif dan efek visual neon.",
+    "authorNames": [
+      "SALMA HAMIDAH"
+    ],
+    "category": "game",
+    "thumbnailFile": "thumbnail.svg",
+    "hostingMode": "external",
+    "externalUrl": "https://salmaimut.github.io/space-defender/"
   }
 ]
