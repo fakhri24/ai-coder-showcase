@@ -324,7 +324,7 @@
     "externalUrl": "https://rinda1405.github.io/emotion-run/"
   },
   {
-    "slug": "hydrogen-0",
+    "slug": "cubix-3d",
     "title": "CUBIX 3D — Roll the Block Puzzle",
     "description": "Game puzzle 3D menggulingkan balok melintasi ubin untuk mencapai target dengan strategi langkah yang tepat.",
     "authorNames": [
@@ -333,7 +333,7 @@
     "category": "game",
     "thumbnailFile": "thumbnail.svg",
     "hostingMode": "external",
-    "externalUrl": "https://fakhri24.github.io/hydrogen-0/"
+    "externalUrl": "https://fakhri24.github.io/cubix-3d/"
   },
   {
     "slug": "blok-blast",
